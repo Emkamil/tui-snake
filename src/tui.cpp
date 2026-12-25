@@ -54,3 +54,47 @@ void handleInput(GameState& game) {
             break;
         }
 }
+
+void renderGame(const GameState& game) {
+    erase();
+    //góra doł
+    for (int x = 0; x<game.width; x++) {
+        mvaddch(0, x, '#');
+        mvaddch(game.height-1, x, '#');
+    }
+    //lewo prawo
+    for (int y = 0; y < game.height; y++) {
+        mvaddch(y, 0, '#');
+        mvaddch(y, game.width-1, '#');
+    }
+    //jedzenie
+    mvaddch(game.food.y, game.food.x, '*');
+    //snake
+    for (int i = 0; i < game.snake.body.size(); i++) {
+        char symbol = ' ';
+        if (i == 0){
+            symbol = '@';
+        } else symbol = 'o';
+        mvaddch(game.snake.body[i].y, game.snake.body[i].x, symbol);
+
+    }
+
+    mvprintw(game.height, 0, "Wynik: %d", game.score);
+    refresh();
+
+}
+
+void renderGameOver(const GameState& game){
+    nodelay(stdscr, FALSE);
+
+    int centerY = game.height /2;
+    int centerX = (game.width /2) - 5;
+
+    mvprintw(centerY-1, centerX, "GAME OVER");
+    mvprintw(centerY, centerX-2, "Twoj wynik %d", game.score);
+    mvprintw(centerY +2, centerX -8, "Nacisnij dowolny klawisz...");
+    
+    refresh();
+
+    getch();
+}
